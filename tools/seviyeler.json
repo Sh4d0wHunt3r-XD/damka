@@ -1,0 +1,17 @@
+[
+  { "name": "Minik Efe", "maxDepth": 1, "timeMs": 300, "noise": 300, "exact": true },
+  { "name": "Çaycı Cemil", "maxDepth": 1, "timeMs": 300, "noise": 200, "exact": true },
+  { "name": "Berber Yusuf", "maxDepth": 2, "timeMs": 400, "noise": 220, "exact": true },
+  { "name": "Bakkal Remzi", "maxDepth": 2, "timeMs": 400, "noise": 140, "exact": true },
+  { "name": "Terzi Fikret", "maxDepth": 3, "timeMs": 500, "noise": 170, "exact": true },
+  { "name": "Kahveci Hasan", "maxDepth": 3, "timeMs": 500, "noise": 115, "exact": true },
+  { "name": "Postacı Zeki", "maxDepth": 4, "timeMs": 600, "noise": 105, "exact": true },
+  { "name": "Muhtar Kemal", "maxDepth": 4, "timeMs": 600, "noise": 55, "exact": true },
+  { "name": "İmam Bayram", "maxDepth": 6, "timeMs": 800, "noise": 85, "exact": true },
+  { "name": "Nuri Hoca", "maxDepth": 6, "timeMs": 800, "noise": 50, "exact": true },
+  { "name": "Hakem Rıfat", "maxDepth": 8, "timeMs": 1000, "noise": 40, "exact": true },
+  { "name": "Pehlivan Selim", "maxDepth": 8, "timeMs": 1000, "noise": 12, "exact": true },
+  { "name": "Ayten Hanım", "maxDepth": 64, "timeMs": 300, "noise": 0, "exact": false },
+  { "name": "Usta Hüseyin", "maxDepth": 64, "timeMs": 1500, "noise": 0, "exact": false },
+  { "name": "Rok", "maxDepth": 64, "timeMs": 6000, "noise": 0, "exact": false }
+]

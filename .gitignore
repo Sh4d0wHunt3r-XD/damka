@@ -1,0 +1,7 @@
+motor/target/
+node_modules/
+# ölçüm ve üretim ara çıktıları
+tools/bulmaca-yeni.json
+tools/puzzles-eski-yedek.json
+tools/seviye-sonuc.txt
+tools/gece-olcum.log

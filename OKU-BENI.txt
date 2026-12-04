@@ -1,0 +1,65 @@
+DAMKA — ücretsiz, reklamsız Türk daması
+
+NASIL AÇILIR
+  baslat.bat dosyasına çift tıkla. Tarayıcıda http://localhost:5180 açılır.
+  (Node.js gerekir; bilgisayarında kurulu.) Kapatmak için siyah pencereyi kapat.
+
+NELER VAR
+  - 15 rakip: Minik Efe'den (1) Damka'ya (15). 1-12 arada hata yapar,
+    13-15 bildiği en iyi hamleyi oynar (0,3 / 1,5 / 6 saniye düşünür).
+    Komşu seviyeler arası fark maçlarla ölçüldü (ortalama ~170 Elo).
+  - Motor: Damka Motor (Rust, tarayıcıda WebAssembly). Eski JavaScript motoruna
+    karşı eşit sürede +223 Elo (300 maç). Yüklenemezse eski motor devreye girer.
+  - Botlar 1-12 insan gibi hata yapar: uzak kombinasyonları kaçırır, taş verip
+    toplu alma tuzağına düşebilir (public/ai.js LEVELS: w0/ws/wd/noise).
+  - Elo: botların puanı maçlarla ölçüldü (seviye 13 = 2460 sabit), oyuncunun puanı
+    1200'den başlar, her bot maçında güncellenir.
+  - Antrenman: incelenen maçlardaki hataların türü (tuzağa düşmek, fırsatı kaçırmak,
+    dama yolu açmak, oyun sonu), günlük plan (8 bulmaca, Hatalarım, bir maç,
+    inceleme), hedef yolu (Pehlivan Selim'e kadar), 6 ders + konu bulmacaları.
+  - Koç modu: taş kaybettirecek hamleyi oynamadan önce uyarır.
+  - İpucu, geri al, tahtayı çevir, beraberlik teklifi, terk.
+  - İki kişilik oyun (aynı bilgisayarda).
+  - Oyun incelemesi: her hamleye etiket (En iyi, Kusurlu, Hata, Büyük hata,
+    Kombinasyon!), isabet yüzdesi, değerlendirme grafiği, en iyi devam,
+    "sıradaki hatam" ve "bu konumdan bota karşı devam et".
+  - Günlük turnuva: 8 kişilik eleme (çeyrek final, yarı final, final).
+    Tablo her gün tarihe göre yenilenir, rakipler tur tur güçlenir.
+    Pazar günleri finalde Damka (15) çıkar. Berabere biten maç renkler
+    değişerek tekrarlanır. Turnuvada koç, ipucu ve geri alma kapalı.
+    Şampiyonluk, ikincilik, oynanan turnuva ve günlük seri tutulur.
+    Günün turnuvası bitince istatistiğe sayılmayan antrenman turnuvası açılır.
+  - Bulmacalar: botların kendi aralarındaki oyunlardan çıkarılmış kombinasyonlar
+    (taş verip alma, dama çıkma, oyunu bitirme). Her adımda tek doğru hamle var,
+    rakibin cevabını tahta oynar. Kolay / Orta / Zor ya da puanına göre Karışık.
+    Bulmaca puanı (ilk denemede çözersen artar), seri, günün bulmacası.
+    Hatalarım: incelenen oyunlarda kaçırdığın hamleler 1-3-7-14-30 gün arayla
+    tekrar sorulur. Yeni bulmaca üretmek için: node tools/bulmaca-uret.js 25 11
+  - Oyunlarım: bütün oyunlar ve rakip bazında galibiyet / beraberlik / mağlubiyet.
+  - Yarım kalan oyun kaydedilir, sonra devam edilir.
+  - Görünüm: Kahvehane / Modern / Sade tema, 2D ya da 3D masa,
+    dört tahta ve üç taş seçeneği. Hepsi açık, yıldız toplamak yok.
+
+KLAVYE
+  Oyunda: Ctrl+Z geri al, F tahtayı çevir, Esc seçimi bırak.
+  İncelemede: ← → hamle hamle, Home / End başa / sona, F çevir.
+
+KURALLAR (Türk daması)
+  Taş ileri ve yana gider, geri gitmez. Yeme zorunlu, en çok taş alan yol.
+  Dama uçar. Yenen taş hemen kalkar. Çoklu yemede 180 derece dönülmez.
+  Son sıraya varan taş dama olur ve hamle orada biter.
+  Beraberlik: iki tarafta tek taş, üç kez aynı konum, 32 dama hamlesi taşsız.
+
+TESTLER
+  node test/kurallar.test.js   (kurallar)
+  node test/motor.test.js      (eski JS motorunun hızı ve seviyeleri)
+  node test/perft.test.js      (Rust motorun hamle üreticisi = kurallar, 220 konum)
+
+DAMKA MOTOR (motor/ klasörü, Rust)
+  Derleme:   cd motor ; cargo build --release
+  Tarayıcı:  cargo build --release --lib --target wasm32-unknown-unknown
+             ve target/wasm32-unknown-unknown/release/damka.wasm → public/damka-motor.wasm
+  Hız:       motor\target\release\damka.exe bench 2000
+  Ölçüm:     node tools/motor-mac.js 300 200 11          (yeni vs eski motor)
+             damka.exe match --a base --b lmr=0 --ms 50 --games 400 --threads 11 --openings motor\acilislar.txt
+             node tools/seviye-olc.js tools/seviyeler.json 100 11   (bot seviyeleri)

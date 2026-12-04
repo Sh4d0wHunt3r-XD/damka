@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damka</title>
+<meta name="description" content="Ücretsiz, reklamsız Türk daması: botlar, koç modu ve oyun incelemesi.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b2316">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Damka">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.9-2.6L3 15a1.5 1.5 0 0 1 2.4-1.8L8 16"/></symbol>
+  <symbol id="i-first" viewBox="0 0 24 24"><path d="M6 5v14M18 6l-7 6 7 6z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-last" viewBox="0 0 24 24"><path d="M18 5v14M6 6l7 6-7 6z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 1 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 1 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 1 0 0-4H5V7a1 1 0 0 1 1-1h4z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+  <symbol id="crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="bar">
+    <div class="brand"><span class="brand-mark"></span>Damka</div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="play"><svg class="ic"><use href="#i-play"/></svg>Oyna</button>
+      <button class="tab" data-tab="tour"><svg class="ic"><use href="#i-trophy"/></svg>Turnuva</button>
+      <button class="tab" data-tab="train"><svg class="ic"><use href="#i-book"/></svg>Antrenman</button>
+      <button class="tab" data-tab="puzzles"><svg class="ic"><use href="#i-puzzle"/></svg>Bulmacalar<em id="pz-due-badge"></em></button>
+      <button class="tab" data-tab="games"><svg class="ic"><use href="#i-list"/></svg>Oyunlarım<em id="games-count"></em></button>
+      <button class="tab" data-tab="rules"><svg class="ic"><use href="#i-book"/></svg>Kurallar</button>
+      <button class="tab" data-tab="settings"><svg class="ic"><use href="#i-gear"/></svg>Ayarlar</button>
+    </nav>
+    <div class="me-chip">
+      <span><b id="stat-elo">1200</b>Elo</span>
+      <span><b id="stat-games">0</b>oyun</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- ================= OYNA ================= -->
+    <section class="tab-pane home" id="pane-play">
+      <div class="home-board"><div class="board" id="home-board"></div></div>
+      <div class="home-side">
+        <h1>Kimle oynuyorsun?</h1>
+        <ol class="roster" id="bot-grid"></ol>
+        <div class="home-opts">
+          <div class="seg seg-text" id="color-seg">
+            <button data-color="1" class="on">Beyazla</button>
+            <button data-color="0">Rastgele</button>
+            <button data-color="-1">Siyahla</button>
+          </div>
+          <label class="toggle"><input type="checkbox" id="opt-coach"><span>Koç</span></label>
+          <label class="toggle"><input type="checkbox" id="opt-evalbar"><span>Değerlendirme</span></label>
+        </div>
+        <div class="home-go">
+          <button class="btn primary big" id="start-bot">Oyna</button>
+          <button class="btn ghost" id="start-local">ya da iki kişilik oyna</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TURNUVA ================= -->
+    <section class="tab-pane" id="pane-tour" hidden>
+      <header class="pane-head tour-head">
+        <div>
+          <span class="kicker" id="tour-kind"></span>
+          <h1>Günlük turnuva</h1>
+          <p class="muted"><span id="tour-date"></span></p>
+        </div>
+        <p class="stat-line" id="tour-stats"></p>
+      </header>
+      <div class="bracket" id="tour-bracket"></div>
+      <div class="action-line" id="tour-action"></div>
+    </section>
+
+    <!-- ================= ANTRENMAN ================= -->
+    <section class="tab-pane" id="pane-train" hidden>
+      <header class="pane-head tour-head">
+        <div>
+          <h1>Antrenman</h1>
+          <p class="muted" id="tr-sub"></p>
+        </div>
+        <p class="stat-line" id="tr-stats"></p>
+      </header>
+      <div class="tr-grid">
+        <div class="tr-col">
+          <h3>Bugünün planı</h3>
+          <ol class="plan" id="tr-plan"></ol>
+          <h3>Hedef yolu</h3>
+          <div id="tr-path"></div>
+        </div>
+        <div class="tr-col">
+          <h3>Zayıf noktaların</h3>
+          <div id="tr-weak"></div>
+          <h3>Dersler</h3>
+          <div class="lessons" id="tr-lessons"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DERS ================= -->
+    <section class="tab-pane narrow" id="pane-lesson" hidden>
+      <header class="pane-head">
+        <button class="btn ghost small" id="ls-back"><svg class="ic"><use href="#i-back"/></svg>Antrenman</button>
+        <h1 id="ls-title"></h1>
+      </header>
+      <div class="lesson" id="ls-body"></div>
+      <div class="action-line">
+        <p class="muted" id="ls-count"></p>
+        <button class="btn" id="ls-example">Örnek bulmaca</button>
+        <button class="btn primary" id="ls-drill">Alıştırma: 5 bulmaca</button>
+      </div>
+    </section>
+
+    <!-- ================= BULMACALAR ================= -->
+    <section class="tab-pane" id="pane-puzzles" hidden>
+      <header class="pane-head tour-head">
+        <div>
+          <h1>Bulmacalar</h1>
+          <p class="muted"><span id="pz-count">…</span> kombinasyon</p>
+        </div>
+        <p class="stat-line" id="pz-stats"></p>
+      </header>
+      <div class="pz-menu">
+        <div class="pz-row">
+          <div class="pz-row-main">
+            <h3>Sıradaki bulmaca</h3>
+            <div class="seg seg-text" id="pz-diff">
+              <button data-v="karisik">Puanıma göre</button><button data-v="kolay">Kolay</button><button data-v="orta">Orta</button><button data-v="zor">Zor</button>
+            </div>
+            <span class="muted small" id="pz-diff-counts"></span>
+          </div>
+          <button class="btn primary" id="pz-start">Başla</button>
+        </div>
+        <div class="pz-row" id="pz-daily-card"></div>
+        <div class="pz-row" id="pz-mist-card"></div>
+      </div>
+    </section>
+
+    <!-- ================= BULMACA ÇÖZ ================= -->
+    <section class="game-view" id="pane-puzzle" hidden>
+      <div class="board-col">
+        <div class="player-row top" id="pz-top"></div>
+        <div class="board" id="pz-board"></div>
+        <div class="player-row bottom" id="pz-bottom"></div>
+      </div>
+      <aside class="side">
+        <div class="side-head">
+          <button class="icon-btn" id="pz-back" title="Bulmacalar"><svg class="ic"><use href="#i-back"/></svg></button>
+          <div class="side-title" id="pz-title"></div>
+          <span class="clock" id="pz-rating"></span>
+        </div>
+        <div class="pz-prompt" id="pz-prompt"></div>
+        <div class="pz-feedback" id="pz-feedback" hidden></div>
+        <div class="moves" id="pz-moves"></div>
+        <div class="controls">
+          <button class="btn small" id="pz-hint"><svg class="ic"><use href="#i-bulb"/></svg>İpucu</button>
+          <button class="btn small" id="pz-show"><svg class="ic"><use href="#i-eye"/></svg>Çözümü göster</button>
+          <button class="btn small" id="pz-retry"><svg class="ic"><use href="#i-retry"/></svg>Baştan</button>
+          <button class="btn small" id="pz-flip" title="Tahtayı çevir (F)"><svg class="ic"><use href="#i-flip"/></svg>Çevir</button>
+          <button class="btn small primary" id="pz-next">Sonraki</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ================= OYUNLARIM ================= -->
+    <section class="tab-pane" id="pane-games" hidden>
+      <header class="pane-head">
+        <h1>Oyunlarım</h1>
+      </header>
+      <div class="bot-stats" id="bot-stats"></div>
+      <div class="games-list" id="games-list"></div>
+    </section>
+
+    <!-- ================= KURALLAR ================= -->
+    <section class="tab-pane narrow" id="pane-rules" hidden>
+      <header class="pane-head">
+        <h1>Türk daması kuralları</h1>
+      </header>
+      <div class="rules">
+        <div class="rule"><b>Tahta ve diziliş</b><p>8×8 tahta, her tarafta 16 taş. Beyazlar 2. ve 3. sıraya, siyahlar 6. ve 7. sıraya dizilir; 1. ve 8. sıra boş başlar. İlk hamleyi beyaz yapar.</p></div>
+        <div class="rule"><b>Taşın yürüyüşü</b><p>Taş bir kare ileri ya da yana gider. Çapraz ve geri gidemez.</p></div>
+        <div class="rule"><b>Yeme</b><p>Taş, ileride ya da yanındaki rakip taşın üstünden atlayıp arkasındaki boş kareye konar. Geri yiyemez. Yiyebildiği sürece aynı hamlede yemeye devam eder.</p></div>
+        <div class="rule"><b>Yeme zorunlu, en çok taş alan yol</b><p>Yeme varsa yemek zorunludur. Birden çok yol varsa en çok taşı alan oynanır; taş ile dama aynı sayılır. Eşit yollar arasında seçim senindir.</p></div>
+        <div class="rule"><b>Dama olmak</b><p>Son sıraya ulaşan taş dama olur ve hamle orada biter, yeme sırasında ulaşsa bile.</p></div>
+        <div class="rule"><b>Dama</b><p>Dört yöne istediği kadar gider. Aradaki kareler boşsa uzaktaki taşı yer ve arkasındaki herhangi bir boş kareye konabilir. Bir hamlede iki taşın üstünden birden atlayamaz.</p></div>
+        <div class="rule"><b>Yenen taş hemen kalkar</b><p>Yenen taş tahtadan hemen alınır; aynı hamlede o kareden yeniden geçilebilir. Çoklu yemede iki yeme arasında 180 derece geri dönülemez.</p></div>
+        <div class="rule"><b>Kazanma</b><p>Rakibin bütün taşlarını alan ya da rakibi hamle yapamaz hale getiren kazanır.</p></div>
+        <div class="rule"><b>Beraberlik</b><p>İki tarafta da tek taş kaldığında; aynı konum aynı taraf oynayacakken üçüncü kez geldiğinde; taş alınmadan ve hiç taş oynanmadan üst üste 32 dama hamlesi yapıldığında; ya da iki taraf anlaştığında oyun berabere biter.</p></div>
+      </div>
+      <p class="muted small">Federasyonun resmi metni bulunamadı; kurallar yaygın kaynaklardan derlendi. Dama olma kuralı senin oynadığın şekilde ayarlandı.</p>
+    </section>
+
+    <!-- ================= AYARLAR ================= -->
+    <section class="tab-pane narrow" id="pane-settings" hidden>
+      <header class="pane-head"><h1>Ayarlar</h1></header>
+      <div class="settings">
+        <div class="field"><span class="label">Tema</span>
+          <div class="skin-pick" id="set-skin">
+            <button class="skin-opt" data-v="kahve"><div class="sw"><i style="height:16px;background:#3b2316"></i><i style="flex:1;background:#f2e7d3"></i><i style="height:8px;background:#1f5c45"></i></div><span>Kahvehane<small>Krem, ceviz ve çuha yeşili</small></span></button>
+            <button class="skin-opt" data-v="modern"><div class="sw"><i style="flex:1;background:#0e1930"></i><i style="height:8px;background:#ff8a3d"></i><i style="height:8px;background:#2fd1c5"></i></div><span>Modern<small>Lacivert, turuncu, menü altta</small></span></button>
+            <button class="skin-opt" data-v="sade"><div class="sw"><i style="height:16px;background:#fff;border-bottom:1px solid #e7e7ea"></i><i style="flex:1;background:#fff"></i><i style="height:8px;background:#2f6fde"></i></div><span>Sade<small>Beyaz, ince çizgi, tek renk</small></span></button>
+          </div>
+        </div>
+        <div class="field"><span class="label">Masa</span>
+          <div class="seg" id="set-view">
+            <button data-v="2d">2D · üstten</button><button data-v="3d">3D · açılı</button>
+          </div>
+        </div>
+        <div class="field"><span class="label">Tahta</span>
+          <div class="seg" id="set-board">
+            <button data-v="classic">Damalı ahşap</button><button data-v="wood">Düz ahşap</button><button data-v="checker">Gri damalı</button><button data-v="felt">Yeşil çuha</button>
+          </div>
+        </div>
+        <div class="field"><span class="label">Taşlar</span>
+          <div class="seg" id="set-pieces">
+            <button data-v="wood">Ahşap</button><button data-v="bw">Beyaz – Siyah</button><button data-v="wr">Beyaz – Kırmızı</button>
+          </div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="set-coords"><span>Kare adlarını göster</span></label>
+        <label class="toggle"><input type="checkbox" id="set-hints"><span>Gidilebilecek kareleri göster</span></label>
+        <label class="toggle"><input type="checkbox" id="set-sound"><span>Ses</span></label>
+        <label class="toggle"><input type="checkbox" id="set-anim"><span>Taş kaydırma animasyonu</span></label>
+        <div class="field"><span class="label">Veriler</span>
+          <div class="row-gap"><button class="btn danger" id="wipe">Bütün oyunları sil</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OYUN ================= -->
+    <section class="game-view" id="pane-game" hidden>
+      <div class="evalbar" id="game-evalbar" hidden><div class="evalbar-fill"></div><span class="evalbar-num"></span></div>
+      <div class="board-col">
+        <div class="player-row top" id="p-top"></div>
+        <div class="board" id="game-board"></div>
+        <div class="player-row bottom" id="p-bottom"></div>
+      </div>
+      <aside class="side">
+        <div class="side-head">
+          <button class="icon-btn" id="game-back" title="Ana sayfa"><svg class="ic"><use href="#i-back"/></svg></button>
+          <div class="side-title" id="game-title"></div>
+          <span class="clock" id="game-clock" title="Oyun süresi">00:00</span>
+        </div>
+        <div class="status" id="game-status"></div>
+        <div class="coach" id="coach-box" hidden></div>
+        <div class="moves" id="game-moves"></div>
+        <div class="controls">
+          <button class="btn small" id="b-undo" title="Geri al (Ctrl+Z)"><svg class="ic"><use href="#i-undo"/></svg>Geri al</button>
+          <button class="btn small" id="b-hint" title="İpucu"><svg class="ic"><use href="#i-bulb"/></svg>İpucu</button>
+          <button class="btn small" id="b-flip" title="Tahtayı çevir (F)"><svg class="ic"><use href="#i-flip"/></svg>Çevir</button>
+          <button class="btn small" id="b-draw"><svg class="ic"><use href="#i-hand"/></svg>Beraberlik</button>
+          <button class="btn small danger" id="b-resign"><svg class="ic"><use href="#i-flag"/></svg>Terk et</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ================= İNCELEME ================= -->
+    <section class="game-view" id="pane-review" hidden>
+      <div class="evalbar" id="rev-evalbar"><div class="evalbar-fill"></div><span class="evalbar-num"></span></div>
+      <div class="board-col">
+        <div class="player-row top" id="r-top"></div>
+        <div class="board" id="rev-board"></div>
+        <div class="player-row bottom" id="r-bottom"></div>
+        <div class="nav-row">
+          <button class="icon-btn" id="r-first" title="Başa (Home)"><svg class="ic"><use href="#i-first"/></svg></button>
+          <button class="icon-btn" id="r-prev" title="Geri (←)"><svg class="ic"><use href="#i-prev"/></svg></button>
+          <button class="icon-btn" id="r-next" title="İleri (→)"><svg class="ic"><use href="#i-next"/></svg></button>
+          <button class="icon-btn" id="r-last" title="Sona (End)"><svg class="ic"><use href="#i-last"/></svg></button>
+          <button class="icon-btn" id="r-flip" title="Tahtayı çevir (F)"><svg class="ic"><use href="#i-flip"/></svg></button>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="side-head">
+          <button class="icon-btn" id="rev-back" title="Geri"><svg class="ic"><use href="#i-back"/></svg></button>
+          <div class="side-title" id="rev-title">Oyun incelemesi</div>
+        </div>
+        <div class="rev-progress" id="rev-progress"><div class="bar"><i></i></div><span></span></div>
+        <div class="rev-summary" id="rev-summary"></div>
+        <svg class="graph" id="rev-graph" viewBox="0 0 300 80" preserveAspectRatio="none"></svg>
+        <div class="comment" id="rev-comment"></div>
+        <div class="moves" id="rev-moves"></div>
+        <div class="controls">
+          <button class="btn small" id="r-mistakes">Sıradaki hatam</button>
+          <button class="btn small" id="r-retry">Bu konumdan bota karşı devam et</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modal-card" id="modal-card"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
