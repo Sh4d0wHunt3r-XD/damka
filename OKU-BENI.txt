@@ -1,8 +1,15 @@
 DAMKA — ücretsiz, reklamsız Türk daması
 
 NASIL AÇILIR
-  baslat.bat dosyasına çift tıkla. Tarayıcıda http://localhost:5180 açılır.
+  İnternetten / telefonda: https://sh4d0whunt3r-xd.github.io/damka/
+  (telefonda tarayıcı menüsünden "Ana ekrana ekle" ile uygulama gibi kurulur)
+  Bilgisayarda: baslat.bat dosyasına çift tıkla, tarayıcıda http://localhost:5180 açılır.
   (Node.js gerekir; bilgisayarında kurulu.) Kapatmak için siyah pencereyi kapat.
+
+YAYINLAMA
+  main dalına gönderilen her değişiklik GitHub Pages'e otomatik yayınlanır
+  (github.com/Sh4d0wHunt3r-XD/damka). Önbelleğe yeni dosya eklenirse
+  public/sw.js içindeki VERSION değerini artır.
 
 NELER VAR
   - 15 rakip: Minik Efe'den (1) Damka'ya (15). 1-12 arada hata yapar,

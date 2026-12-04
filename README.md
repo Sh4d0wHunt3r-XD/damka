@@ -2,6 +2,8 @@
 
 Ücretsiz ve reklamsız bir Türk daması uygulaması. Bilgisayarda ya da telefonda, internetsiz bile çalışır.
 
+**Oyna:** https://sh4d0whunt3r-xd.github.io/damka/
+
 ## Neler var
 
 - **15 bot:** Acemiden ustaya, her biri bir öncekiyle yüzlerce maç oynatılarak ölçülmüş Elo'larla. Zayıf botlar insan gibi hata yapar: uzak kombinasyonları kaçırır, taş verip toplu alma tuzağına düşer.
